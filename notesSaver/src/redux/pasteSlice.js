@@ -1,12 +1,14 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-export const pasteSlice = createSlice({
+const initialState={
+  pastes:localStorage.getItem("pastes")
+  ?  JSON.parse(localStorage.getItem("pastes"))
+  :[]
+}
+
+const pasteSlice = createSlice({
   name: 'pastes',
-  initialState: {
-    pastes:localStorage.getItem("pastes")
-    ? JSON.parse(localStorage.getItem("pastes"))
-    : []
-  },
+  initialState,
   reducers: {
     addToPastes: (state, action) => {
       
