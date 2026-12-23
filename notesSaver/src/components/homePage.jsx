@@ -25,9 +25,14 @@ const HomePage = () => {
   }, [pasteId, allPastes]);
 
   function onClickButton() {
+    if (!title.trim() || !value.trim()) {
+      toast.error("Please enter both a title and content");
+      return;
+    }
+
     const paste = {
-      title,
-      content: value,
+      title: title.trim(),
+      content: value.trim(),
       id: pasteId || Date.now().toString(36),
       createdAt: new Date().toISOString(),
     };
