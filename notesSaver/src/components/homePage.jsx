@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { useDispatch } from "react-redux";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { addToPastes, updateToPastes } from "../redux/pasteSlice";
 
@@ -9,8 +9,18 @@ const HomePage = () => {
   const [searchparams, setsearchParams] = useSearchParams();
 
   const pasteId = searchparams.get("pasteId");
+  const allPastes = useSelector ((state) => state.paste.pastes)
 
   const dispatch = useDispatch();
+
+  useEffect(()=>{
+        if(pasteId){
+            const paste = allPastes.find((p) =>p.id === pasteId);
+            setTitle(paste.title);
+            setValue(paste.content);
+        }
+        
+    },[pasteId])
 
   function onClickButton() {
     const paste = {
@@ -19,6 +29,8 @@ const HomePage = () => {
       id: pasteId || Date.now().toString(36),
       createdAt: new Date().toISOString(),
     };
+
+    
 
     if (pasteId) {
       //update
@@ -41,14 +53,14 @@ const HomePage = () => {
         <input
           type="text"
           id="title"
-          className="border hover:cursor-pointer w-[55%] hover:border-2 p-3 m-6 rounded-2xl"
+          className="border hover:cursor-text w-[55%] hover:border-2 p-3 m-6 rounded-2xl"
           placeholder="Enter title here"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />{" "}
         <button
           onClick={ onClickButton }
-          className="border rounded-2xl p-2 hover:bg-gray-400 hover:text-white"
+          className="border rounded-2xl p-2 hover:bg-gray-400 hover:cursor-grab hover:text-white"
         >
           {pasteId ? "Update paste" : "Create Paste"}
         </button>
