@@ -76,14 +76,16 @@ const Paste = () => {
     "inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 transition hover:border-slate-500 hover:bg-slate-50 hover:text-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
   return (
-    <main className="min-h-[calc(100svh-64px)] bg-white px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-      <div className="mx-auto max-w-7xl">
-        <div className="relative mb-4">
-          <label className="sr-only" htmlFor="searchItem">Search pastes</label>
-          <Search size={19} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+    <main
+      className="min-h-[calc(100svh-64px)] bg-white px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16"
+      style={{ paddingTop: "1.5rem" }}
+    >
+      <div className="mx-auto max-w-7xl ">
+        <div className="relative mb-4 ">
+          <Search size={19} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 " aria-hidden="true" />
           <input
             id="searchItem"
-            className="h-13 w-full rounded-md border border-slate-300 bg-white py-3 pl-11 pr-4 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            className="h-13 w-full rounded-md border border-slate-300 bg-white py-2 pl-11 pr-4 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
             type="search"
             placeholder="Search paste here..."
             value={searchitem}

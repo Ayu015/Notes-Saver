@@ -52,8 +52,14 @@ const HomePage = () => {
     }
   }
 
+  function handleCreateNew() {
+    setTitle("");
+    setValue("");
+    setsearchParams({});
+  }
+
   return (
-    <main className="min-h-[calc(100svh-64px)] bg-white px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+    <main className="min-h-[calc(100svh-64px)] bg-white px-4 pb-10 pt-6 sm:px-6 lg:px-8 lg:pb-12 lg:pt-8">
       <div className="mx-auto max-w-6xl">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <label className="sr-only" htmlFor="title">Paste title</label>
@@ -70,9 +76,20 @@ const HomePage = () => {
             onClick={onClickButton}
             className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100"
           >
-            <Plus size={17} aria-hidden="true" />
+            {!pasteId && <Plus size={17} aria-hidden="true" />}
             {pasteId ? "Update My Paste" : "Create My Paste"}
           </button>
+          {pasteId && (
+            <button
+              type="button"
+              onClick={handleCreateNew}
+              aria-label="Create a new paste"
+              title="Create a new paste"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100"
+            >
+              <Plus size={20} aria-hidden="true" />
+            </button>
+          )}
         </div>
 
         <section className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">

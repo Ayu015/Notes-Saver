@@ -2,7 +2,7 @@ import { NavLink } from "react-router-dom";
 
 const Navbar = () => {
   const linkClass = ({ isActive }) =>
-    `rounded-md px-3 py-2 text-base font-semibold transition ${
+    `rounded-md px-3 py-2 text-xl font-semibold transition ${
       isActive ? "text-blue-500" : "text-slate-100 hover:text-blue-400"
     }`;
 
