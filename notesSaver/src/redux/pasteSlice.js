@@ -17,7 +17,7 @@ const pasteSlice = createSlice({
       //add a check -> paste already exist or not .
 
   
-      state.pastes.push(paste);
+      state.pastes.push({ ...paste, isFavorite: false });
       localStorage.setItem("pastes", JSON.stringify(state.pastes));
 
       toast("paste created successfully");
@@ -30,13 +30,16 @@ const pasteSlice = createSlice({
         item.id == paste.id
       );
       if(index >=0){
-        state.pastes[index]=paste;
+        state.pastes[index] = {
+          ...paste,
+          isFavorite: state.pastes[index].isFavorite ?? false,
+        };
 
         localStorage.setItem("pastes", JSON.stringify(state.pastes));
         toast.success("Paste Updated");
       }
     },
-    resetAllPastes: (state, action) => {
+    resetAllPastes: (state) => {
 
       state.pastes = [];
       localStorage.removeItem("pastes");
@@ -45,7 +48,6 @@ const pasteSlice = createSlice({
     removeFromPastes: (state , action)=>{
       const pasteId = action.payload;
 
-      console.log(pasteId);
       const index = state.pastes.findIndex((item)=>
       item.id ===  pasteId );
 
@@ -58,9 +60,18 @@ const pasteSlice = createSlice({
       }
 
     },
+    toggleFavorite: (state, action) => {
+      const paste = state.pastes.find((item) => item.id === action.payload);
+
+      if (paste) {
+        paste.isFavorite = !paste.isFavorite;
+        localStorage.setItem("pastes", JSON.stringify(state.pastes));
+        toast.success(paste.isFavorite ? "Added to favorites" : "Removed from favorites");
+      }
+    },
   }
 })
 
-export const { addToPastes, updateToPastes, resetAllPastes, removeFromPastes  } = pasteSlice.actions
+export const { addToPastes, updateToPastes, resetAllPastes, removeFromPastes, toggleFavorite } = pasteSlice.actions
 
 export default pasteSlice.reducer

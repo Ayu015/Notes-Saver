@@ -3,6 +3,7 @@ import Navbar from "./components/navBar";
 import Paste from "./components/paste";
 import ViewPaste from "./components/ViewPaste";
 import HomePage from "./components/homePage";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 const router= createBrowserRouter(
   [
@@ -40,9 +41,9 @@ const router= createBrowserRouter(
 function App() {
   
   return(
-    <div>
+    <ThemeProvider>
       <RouterProvider router={router} />
-    </div>
+    </ThemeProvider>
   )
 }
 
