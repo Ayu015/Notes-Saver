@@ -1,82 +1,108 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { Copy, Plus } from "lucide-react";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
+import toast from "react-hot-toast";
 import { addToPastes, updateToPastes } from "../redux/pasteSlice";
 
 const HomePage = () => {
   const [title, setTitle] = useState("");
   const [value, setValue] = useState("");
   const [searchparams, setsearchParams] = useSearchParams();
-
   const pasteId = searchparams.get("pasteId");
-  const allPastes = useSelector ((state) => state.paste.pastes)
-
+  const allPastes = useSelector((state) => state.paste.pastes);
   const dispatch = useDispatch();
 
-  useEffect(()=>{
-        if(pasteId){
-            const paste = allPastes.find((p) =>p.id === pasteId);
-            setTitle(paste.title);
-            setValue(paste.content);
-        }
-        
-    },[pasteId])
+  useEffect(() => {
+    if (pasteId) {
+      const paste = allPastes.find((p) => p.id === pasteId);
+
+      if (paste) {
+        setTitle(paste.title);
+        setValue(paste.content);
+      }
+    }
+  }, [pasteId, allPastes]);
 
   function onClickButton() {
     const paste = {
-      title: title,
+      title,
       content: value,
       id: pasteId || Date.now().toString(36),
       createdAt: new Date().toISOString(),
     };
 
-    
-
     if (pasteId) {
-      //update
       dispatch(updateToPastes(paste));
     } else {
-      //create
       dispatch(addToPastes(paste));
     }
 
-    //after creation or updation
     setTitle("");
     setValue("");
     setsearchParams({});
   }
 
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(value);
+      toast.success("Content copied to clipboard");
+    } catch {
+      toast.error("Unable to copy content");
+    }
+  }
+
   return (
-    <div>
-      <div className="place-content-between mt-5">
-        <label htmlFor="title "> Enter Your Title: </label>
-        <input
-          type="text"
-          id="title"
-          className="border hover:cursor-text w-[55%] hover:border-2 p-3 m-6 rounded-2xl"
-          placeholder="Enter title here"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />{" "}
-        <button
-          onClick={ onClickButton }
-          className="border rounded-2xl p-2 hover:bg-gray-400 hover:cursor-grab hover:text-white"
-        >
-          {pasteId ? "Update paste" : "Create Paste"}
-        </button>
+    <main className="min-h-[calc(100svh-64px)] bg-white px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <label className="sr-only" htmlFor="title">Paste title</label>
+          <input
+            type="text"
+            id="title"
+            className="h-11 min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-4 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+            placeholder="Enter your title..."
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+          />
+          <button
+            type="button"
+            onClick={onClickButton}
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md bg-blue-600 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-100"
+          >
+            <Plus size={17} aria-hidden="true" />
+            {pasteId ? "Update My Paste" : "Create My Paste"}
+          </button>
+        </div>
+
+        <section className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm">
+          <div className="flex h-10 items-center justify-between border-b border-slate-200 bg-slate-50 px-4">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-3 w-3 rounded-full bg-red-400" />
+              <span className="h-3 w-3 rounded-full bg-amber-400" />
+              <span className="h-3 w-3 rounded-full bg-emerald-400" />
+            </div>
+            <button
+              type="button"
+              onClick={handleCopy}
+              aria-label="Copy paste content"
+              title="Copy content"
+              className="rounded p-1 text-slate-500 transition hover:bg-slate-200 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            >
+              <Copy size={19} strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
+          <label className="sr-only" htmlFor="content">Paste content</label>
+          <textarea
+            onChange={(e) => setValue(e.target.value)}
+            className="min-h-[31rem] w-full resize-y border-0 p-4 text-base leading-7 text-slate-800 outline-none placeholder:text-slate-400 focus:ring-0"
+            id="content"
+            value={value}
+            placeholder="Write Your Content Here...."
+          />
+        </section>
       </div>
-      <div>
-        <textarea
-          onChange={(e) => setValue(e.target.value)}
-          className="border p-2  mt-5 w-[88%]  rounded-2xl min-w-30"
-          name=""
-          id=""
-          value={value}
-          placeholder="Please enter content"
-          rows={20}
-        />
-      </div>
-    </div>
+    </main>
   );
 };
 
